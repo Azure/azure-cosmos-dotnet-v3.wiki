@@ -3,7 +3,7 @@ TLDR: Stream APIs for performance. Typed APIs for simple and clean .NET developm
 
 ## Stream APIs
  
-1. Does not throw service exceptions. Instead returns it as part of the response. This avoids the c# overhead of throwing and catching the exceptions. This helps improve the performance. Argument exceptions are still thrown such as passing a null on a required parameter.
+1. Does not throw service exceptions. Instead returns it as part of the response. This avoids the c# overhead of throwing and catching the exceptions. Argument exceptions are still thrown such as passing a null on a required parameter.
 2. Stream APIs do not serialize the responses. This allows middle tiered applications to avoid the overhead of deserializing and then re-serializing the response. 
 
 ## Typed APIs

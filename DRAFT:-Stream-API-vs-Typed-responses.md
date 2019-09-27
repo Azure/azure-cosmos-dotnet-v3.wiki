@@ -10,4 +10,4 @@ TLDR: Stream APIs for performance. Typed APIs for simple and clean .NET developm
 
 1. Converts the stream to a c# object which makes it easy to program against.
 2. Follows the .NET guideline and throws exceptions
-3. No need to dispose. All of the disposed types are handled by the SDK. No need to wrap all the responses in disposing.
+3. No need to dispose or wrap responses in using statements. All of the disposed types are handled by the SDK. 

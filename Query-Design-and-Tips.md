@@ -2,9 +2,11 @@
 
 ## Important
 * Use the `FeedIterator.HasMoreResults` to loop over result to drain the entire query
-* SDK does not support a minimum item count, and the amount of items in each page can change.
+* SDK does not support a minimum item count.
+    * Code it so that any page can return 0 to max item count
+    * The amount of items in a page can and will change without any notice.
 * Empty pages are expected for queries, and can appear at any time. 
-   *The reason empty pages are exposed to user is it allows more opportunities to cancel the query and makes it clear that it is doing multiple network calls.
+    * The reason empty pages are exposed to user is it allows more opportunities to cancel the query and makes it clear that it is doing multiple network calls.
     * Empty page can show up in existing workloads because a physical partition is split in Cosmos DB. First partition now has 0 results which causes the empty page.
     * It is possible that you are getting an empty page due to the backend preempting your query. This would mean that your query is taking more than some fixed amount of time on the backend to retrieve your documents, so it preempts your query and sends you a continuation if you want to continue making progress on the query.
 

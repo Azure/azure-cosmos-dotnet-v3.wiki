@@ -7,6 +7,7 @@
     * It is possible that you are getting an empty page due to the backend preempting your query. This would mean that your query is taking more than some fixed amount of time on the backend to retrieve your documents, so it preempts your query and sends you a continuation if you want to continue making progress on the query.
 
 ## Native service interop
+* ServiceInterop.dll is included in the SDK nuget package
 * Provides the ability to parse and optimize the query locally
 * Local query parsing avoids network call which reduces latency
 * Only supported on Windows x64. All other platforms go to the gateway to get the optimized query plan.

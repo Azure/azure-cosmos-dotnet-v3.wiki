@@ -13,7 +13,7 @@
 * Only supported on Windows x64. All other platforms go to the gateway to get the optimized query plan.
 
 ## Two types of queries
-Strong recommend to read how [Cosmos DB horizontally scales](https://docs.microsoft.com/en-us/azure/cosmos-db/partition-data).
+Strongly recommend to reading how [Cosmos DB horizontally scales](https://docs.microsoft.com/en-us/azure/cosmos-db/partition-data).
 ### Single partition query
 * Does not get impacted by container scaling 
 * Can be done by restricting the partition key in the SQL query by using something like a where clause or the partition key can be passed via the request options

@@ -1,9 +1,15 @@
 # High level overview of query
 
+## Important
+* Use the iterator.HasMoreResults to loop over result to drain the entire query
+* Empty pages are expected for queries, and can appear at any time. The reason empty pages are exposed to user is it allows more opportunities to cancel the query and makes it clear that it is doing multiple network calls.
+    * Empty page can show up in prod because a physical partition is split in Cosmos DB. First partition now has 0 results which causes the empty page.
+    * It is possible that you are getting an empty page due to the backend preempting your query. This would mean that your query is taking more than some fixed amount of time on the backend to retrieve your documents, so it preempts your query and sends you a continuation if you want to continue making progress on the query.
+
 ## Native service interop
 * Provides the ability to parse and optimize the query locally
 * Local query parsing avoids network call which reduces latency
-* Only supported on Windows x64
+* Only supported on Windows x64. All other platforms go to the gateway to get the optimized query plan.
 
 ## Two types of queries
 Strong recommend to read how [Cosmos DB horizontally scales](https://docs.microsoft.com/en-us/azure/cosmos-db/partition-data).
@@ -14,4 +20,6 @@ Strong recommend to read how [Cosmos DB horizontally scales](https://docs.micros
 ### Cross partition query
 * SDK visits every physical partition in Cosmos DB and run the query against that physical partition. 
   * Depending on the query the SDK may have to aggregate result locally. For example a distinct query would get a distinct list from each partition but has to remove duplicates between partitions.
+* Each ReadNextAsync() is another call to a partition in Cosmos DB.
+* SDK has the ability to buffer items to reduce latency. User can configure the amount of items that get buffered and the concurrency of the request.
 * Impacted by container scaling. The larger the container the more physical partitions it will contain.

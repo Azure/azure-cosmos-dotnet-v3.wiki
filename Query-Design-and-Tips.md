@@ -25,6 +25,7 @@ Strongly recommend to reading how [Cosmos DB horizontally scales](https://docs.m
 ### Cross partition query
 * SDK visits every physical partition in Cosmos DB and run the query against that physical partition. 
   * Depending on the query the SDK may have to aggregate result locally. For example a distinct query would get a distinct list from each partition but has to remove duplicates between partitions.
-* Each ReadNextAsync() is another call to a partition in Cosmos DB.
+* Each ReadNextAsync() represent a single page request from Cosmos DB.
 * SDK has the ability to buffer items to reduce latency. User can configure the amount of items that get buffered and the concurrency of the request.
+  * Increasing the concurrency or buffered item count can significantly impact load on the machine and the RU cost. To much load on a machine can cause additional latency and transport exceptions.
 * Impacted by container scaling. The larger the container the more physical partitions it will contain.

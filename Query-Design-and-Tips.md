@@ -3,7 +3,7 @@
 ## Important
 * Use the `FeedIterator.HasMoreResults` to loop over result to drain the entire query
 * SDK does not support a minimum item count.
-    * Code it so that any page can return 0 to max item count
+    * Code should handle any page size from 0 to max item count
     * The amount of items in a page can and will change without any notice.
 * Empty pages are expected for queries, and can appear at any time. 
     * The reason empty pages are exposed to user is it allows more opportunities to cancel the query and makes it clear that it is doing multiple network calls.

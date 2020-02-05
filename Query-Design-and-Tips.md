@@ -1,6 +1,8 @@
 # High level overview of query
 
 ## Important
+* For the best performance always run application on Windows x64 to support native service interop.
+    * Visual studio default new projects to Any CPU. Any CPU project can easily switch to x86. It's recommend to set the project to x64 to avoid it switching to x86.
 * Use the `FeedIterator.HasMoreResults` to loop over result to drain the entire query
 * SDK does not support a minimum item count.
     * Code should handle any page size from 0 to max item count
@@ -10,7 +12,7 @@
     * Empty page can show up in existing workloads because a physical partition is split in Cosmos DB. First partition now has 0 results which causes the empty page.
     * It is possible that you are getting an empty page due to the backend preempting your query. This would mean that your query is taking more than some fixed amount of time on the backend to retrieve your documents, so it preempts your query and sends you a continuation if you want to continue making progress on the query.
 
-## Native service interop
+## Native service interop 
 * ServiceInterop.dll is included in the SDK nuget package
 * Provides the ability to parse and optimize the query locally
 * Local query parsing avoids network call which reduces latency

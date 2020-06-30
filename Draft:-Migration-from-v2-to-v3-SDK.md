@@ -1,6 +1,6 @@
 # Draft Migration from v2 to v3 SDK
 
-The high level the big difference between v2 and v3 SDK are mostly cosmetic for like renames and the new fluent hierarchy that replaces the URI factory. The networking, retry logic, and lower levels of the SDK are mostly the same.
+At the high level the big difference between v2 and v3 SDK are mostly cosmetic like renames and the new fluent hierarchy that replaces the URI factory. The networking, retry logic, and lower levels of the SDK are mostly the same.
 
 ## Name Changes
 

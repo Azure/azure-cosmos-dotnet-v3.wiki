@@ -20,7 +20,7 @@ These changes were made to make them more generic to better work with all the di
    1. StoredProcedure -> StoredProcedureProperties
    1. Trigger -> TriggerProperties 
 1. New client side references and are used to help create the URL. Creating a reference does not validate that it exist in Cosmos DB.  This also creates a object model which helps the user see all the methods that can be used for that reference. In the v2 SDK all the methods were directly off the client making it difficult to find methods.
-   1. Database, Container, User, Permission, Scripts, Conflict are all
+   1. Database, Container, User, Permission, Scripts, Conflict
 
 ## Settings
 1. v3 defaults to Direct + TCP because it gives better performance and scalability over Gateway + HTTPS.
@@ -31,9 +31,9 @@ These changes were made to make them more generic to better work with all the di
 3. Document id is not auto populated in v3. To auto populate the id it requires the document to be parsed and checked if the id exists which causes an unnecessary performance hit for most users. There even some users that were doing a query after the create to figure out auto generated id. An [Extension Method](https://github.com/Azure/azure-cosmos-dotnet-v3/blob/f2f4ea121c5393f80d0fbd7399213de001e252cd/Microsoft.Azure.Cosmos/tests/Microsoft.Azure.Cosmos.EmulatorTests/CosmosItemTests.cs#L1634) can be implemented to add the same functionality.
 
 ## Added
-1. TransactionalBatch support
-2. Bulk support
-3. Stream APIs which for some scenarios avoids an additional serialization cost
+1. [TransactionalBatch](https://devblogs.microsoft.com/cosmosdb/introducing-transactionalbatch-in-the-net-sdk/)
+2. [Bulk support](https://devblogs.microsoft.com/cosmosdb/introducing-bulk-support-in-the-net-sdk/)
+3. Stream APIs which for some scenarios avoids an additional serialization cost. 
 
 
 ## Examples

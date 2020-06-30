@@ -28,7 +28,7 @@ These changes were made to make them more generic to better work with all the di
 ## Removed
 1. `UriFactory` is replaced by the Fluent design. The fluent design builds the URLs internally which allows a single Container object to be passed around instead of a DocumentClient, DatabaseName, and collection name.
 2. `Document` and `Resource` class do not exist in v3. A lot of issues were caused by these classes. For example the `Document` class would sometimes not serialize properties if they were not properly set.
-3. Document id is not auto populated in v3. To auto populate the id it requires the document to be parsed and checked if the id exists which causes an unnecessary performance hit for most users. An [Extension Method](https://github.com/Azure/azure-cosmos-dotnet-v3/blob/f2f4ea121c5393f80d0fbd7399213de001e252cd/Microsoft.Azure.Cosmos/tests/Microsoft.Azure.Cosmos.EmulatorTests/CosmosItemTests.cs#L1634) can be implemented to add the same functionality.
+3. Document id is not auto populated in v3. To auto populate the id it requires the document to be parsed and checked if the id exists which causes an unnecessary performance hit for most users. There even some users that were doing a query after the create to figure out auto generated id. An [Extension Method](https://github.com/Azure/azure-cosmos-dotnet-v3/blob/f2f4ea121c5393f80d0fbd7399213de001e252cd/Microsoft.Azure.Cosmos/tests/Microsoft.Azure.Cosmos.EmulatorTests/CosmosItemTests.cs#L1634) can be implemented to add the same functionality.
 
 ## Added
 1. TransactionalBatch support
@@ -36,7 +36,7 @@ These changes were made to make them more generic to better work with all the di
 3. Stream APIs which for some scenarios avoids an additional serialization cost
 
 
-##Examples
+## Examples
 
 ### Basic example of creating a database, container, and item
 V3 SDK

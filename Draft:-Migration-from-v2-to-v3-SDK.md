@@ -32,7 +32,8 @@ These changes were made to make them more generic to better work with all the di
 
 ## Added
 1. [TransactionalBatch](https://devblogs.microsoft.com/cosmosdb/introducing-transactionalbatch-in-the-net-sdk/)
-2. [Bulk support](https://devblogs.microsoft.com/cosmosdb/introducing-bulk-support-in-the-net-sdk/)
+2. [Bulk](https://devblogs.microsoft.com/cosmosdb/introducing-bulk-support-in-the-net-sdk/)
+1. [Change feed](https://docs.microsoft.com/en-us/azure/cosmos-db/change-feed)
 3. Stream APIs which for some scenarios avoids an additional serialization cost. 
 
 

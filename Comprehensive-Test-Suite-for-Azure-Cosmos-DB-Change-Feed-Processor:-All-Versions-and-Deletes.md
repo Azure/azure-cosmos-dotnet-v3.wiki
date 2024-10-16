@@ -1,5 +1,3 @@
-# Comprehensive Test Suite for Azure Cosmos DB Change Feed Processor: All Versions and Deletes
-
 ## Description
 
 This test suite is designed to rigorously evaluate the behavior of the **Azure Cosmos DB Change Feed Processor** in **All Versions and Deletes** mode. This mode ensures that every document modification—including inserts, updates, and deletes—is captured and processed, providing a full record of changes for applications that require version tracking, audit logging, or compliance guarantees.

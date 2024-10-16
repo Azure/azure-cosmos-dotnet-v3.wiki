@@ -121,12 +121,12 @@ Each scenario and edge case is designed to ensure that the Change Feed Processor
 
 ### Compute Gateway Test Scenarios
  
-1. [AllDocumentsRetrievedWithSplitsAndNoEmptyPagesTestAsync](#alldocumentsretrievedwithsplitsandnoemptypagestestasync)
-2. [ReadFeedAndChangeFeedTypeCorrectlyIdentifiedTestAsync](#readfeedandchangefeedtypecorrectlyidentifiedtestasync)
-3. [AllBulkIngestedDocumentsCanBeRetrievedAsync](#allbulkingesteddocumentscanberetrievedasync)
-4. [AllTransactionalBatchIngestedDocumentsCanBeRetrievedAsync](#alltransactionalbatchingesteddocumentscanberetrievedasync)
-5. [ValidateFullFidelityChangeFeedQuery](#validatefullfidelitychangefeedquery)
-
+### Compute Gateway Test Scenarios
+1. [All Documents Retrieved with Splits and No Empty Pages](#all-documents-retrieved-with-splits-and-no-empty-pages)
+2. [Read Feed and Change Feed Type Correctly Identified](#read-feed-and-change-feed-type-correctly-identified)
+3. [All Bulk Ingested Documents Can Be Retrieved](#all-bulk-ingested-documents-can-be-retrieved)
+4. [All Transactional Batch Ingested Documents Can Be Retrieved](#all-transactional-batch-ingested-documents-can-be-retrieved)
+5. [Validate Full Fidelity Change Feed Query](#validate-full-fidelity-change-feed-query)
 
 ---
 
@@ -589,21 +589,22 @@ Each scenario and edge case is designed to ensure that the Change Feed Processor
 
 ### Goal: To Test Behavior Correctness Using Classic Emulator
 
-1. **AllDocumentsRetrievedWithSplitsAndNoEmptyPagesTestAsync**  
+1. **All Documents Retrieved with Splits and No Empty Pages**  
    - This test validates that all documents are retrieved correctly, even after partition splits, and ensures that there are no empty pages in the result.
 
-2. **ReadFeedAndChangeFeedTypeCorrectlyIdentifiedTestAsync**  
+2. **Read Feed and Change Feed Type Correctly Identified**  
    - This test ensures that the read feed and change feed types are correctly identified during operations, verifying that the system correctly distinguishes between the two feed types.
 
-3. **AllBulkIngestedDocumentsCanBeRetrievedAsync**  
+3. **All Bulk Ingested Documents Can Be Retrieved**  
    - This test verifies that all documents ingested in bulk operations can be retrieved successfully without any data loss.
 
-4. **AllTransactionalBatchIngestedDocumentsCanBeRetrievedAsync**  
+4. **All Transactional Batch Ingested Documents Can Be Retrieved**  
    - This test validates that documents ingested using transactional batch operations are correctly retrieved and consistent.
 
 ---
 
 ### Goal: To Test Scalability and Long-Lived Behavior Using CTL-Driven Tests
 
-1. **ValidateFullFidelityChangeFeedQuery**  
+1. **Validate Full Fidelity Change Feed Query**  
    - This test ensures that the **full-fidelity change feed** is correctly queried and validated over long periods, simulating a real-world, large-scale use case. It is driven by CTL Actions to test scalability and long-lived operations effectively.
+
